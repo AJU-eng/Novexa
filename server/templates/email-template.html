@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome Email</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #f4f4f4;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #333;
+        padding: 20px;
+      }
+
+      .email-container {
+        max-width: 600px;
+        margin: auto;
+        background: #fff;
+      }
+
+      .header {
+        background: #071a46;
+        color: #fff;
+        text-align: center;
+        padding: 24px 20px;
+      }
+
+      .header h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+
+      .header p {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #8fd3ff;
+      }
+
+      .content {
+        padding: 24px;
+      }
+
+      .greeting {
+        margin-bottom: 16px;
+        font-size: 14px;
+      }
+
+      .content p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 24px 0 14px;
+        color: #071a46;
+      }
+
+      .credentials {
+        border-top: 1px solid #e5e5e5;
+        border-bottom: 1px solid #e5e5e5;
+        padding: 18px 0;
+        margin-top: 20px;
+      }
+
+      .credentials h3 {
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      .credential-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 12px;
+      }
+
+      .label {
+        font-size: 12px;
+        color: #666;
+        text-transform: uppercase;
+      }
+
+      .value {
+        font-size: 13px;
+        font-weight: 600;
+        color: #071a46;
+      }
+
+      .password {
+        background: #071a46;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+
+      .note {
+        font-size: 12px;
+        color: #888;
+        margin-top: 8px;
+      }
+
+      .steps {
+        margin-top: 24px;
+      }
+
+      .step {
+        margin-bottom: 14px;
+      }
+
+      .step strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+        color: #071a46;
+      }
+
+      .step p {
+        margin: 0;
+        font-size: 13px;
+        color: #555;
+      }
+
+      .btn-wrap {
+        text-align: center;
+        margin: 24px 0;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #071a46;
+        color: #fff;
+        text-decoration: none;
+        padding: 12px 26px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        background: #f7f7f7;
+      }
+
+      .status img {
+        width: 50%;
+        height: 120px;
+        object-fit: cover;
+      }
+
+      .status-content {
+        padding: 18px;
+      }
+
+      .status-content h4 {
+        font-size: 11px;
+        color: #777;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .status-content p {
+        color: #00a651;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 24px 20px;
+        background: #fafafa;
+        border-top: 1px solid #eee;
+      }
+
+      .footer-links {
+        margin-bottom: 18px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: #071a46;
+        font-size: 12px;
+        margin: 0 10px;
+      }
+
+      .footer p {
+        font-size: 11px;
+        color: #777;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 600px) {
+        .credential-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .status {
+          flex-direction: column;
+        }
+
+        .status img {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <div class="header">
+        <h4>Novexa IT Solutions</h4>
+        <h1>Welcome to the Team</h1>
+        <p>Precision. Reliability. Innovation.</p>
+      </div>
+
+      <div class="content">
+        <div class="greeting">Hello {{.EmployeeName}},</div>
+
+        <p>We are thrilled to officially welcome you to {{.CompanyName}}.</p>
+
+        <p>
+          Your expertise will be instrumental in our mission to deliver
+          high-performance digital systems and enterprise-grade solutions.
+        </p>
+        <table width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td
+              style="
+                font-size: 12px;
+                color: #666;
+                text-transform: uppercase;
+                padding: 8px 0;
+              "
+            >
+              Official Email
+            </td>
+            <td
+              style="
+                font-size: 13px;
+                font-weight: 600;
+                color: #071a46;
+                text-align: right;
+              "
+            >
+              {{.OfficialEmail}}
+            </td>
+          </tr>
+
+          <tr>
+            <td
+              style="
+                font-size: 12px;
+                color: #666;
+                text-transform: uppercase;
+                padding: 8px 0;
+              "
+            >
+              Temporary Password
+            </td>
+            <td style="text-align: right">
+              <span
+                style="
+                  background: #071a46;
+                  color: #fff;
+                  padding: 4px 10px;
+                  border-radius: 3px;
+                "
+              >
+                {{.TemporaryPassword}}
+              </span>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="status">
+        <img
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"
+          alt=""
+        />
+        <div class="status-content">
+          <h4>Infrastructure Status</h4>
+          <p>All Systems Operational</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-links">
+          <a href="#">Support Desk</a>
+          <a href="#">Knowledge Base</a>
+          <a href="#">Security Compliance</a>
+        </div>
+
+        <p>© 2026 Novexa IT Solutions. All rights reserved.</p>
+
+        <p>
+          Precision. Reliability. Innovation. Connected Infrastructure
+          Communication.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

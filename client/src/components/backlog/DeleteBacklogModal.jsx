@@ -1,0 +1,63 @@
+import { TriangleAlert, Trash2, X } from "lucide-react";
+
+export default function DeleteBacklogModal({
+    item,
+    onClose,
+    onConfirm,
+    submitting = false,
+}) {
+    if (!item) return null;
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+            <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+                <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                        <TriangleAlert size={22} />
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+                    >
+                        <X size={18} />
+                    </button>
+                </div>
+
+                <h3 className="mt-4 text-lg font-semibold text-gray-900">
+                    Delete backlog item?
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-600">
+                    <span className="font-medium text-gray-900">
+                        {item.title || "Untitled item"}
+                    </span>{" "}
+                    will be permanently removed from the backlog. This action
+                    cannot be undone.
+                </p>
+
+                <div className="mt-6 flex items-center justify-end gap-3">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        disabled={submitting}
+                        className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-60"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => onConfirm?.(item)}
+                        disabled={submitting}
+                        className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                        <Trash2 size={17} />
+                        {submitting ? "Deleting..." : "Delete"}
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}

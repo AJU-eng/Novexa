@@ -1,0 +1,351 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal Access</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f4;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+      padding: 20px;
+    }
+
+    .email-container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+    }
+
+    .header {
+      background: #071a46;
+      color: #fff;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .header h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8fd3ff;
+    }
+
+    .content {
+      padding: 28px 24px;
+    }
+
+    .greeting {
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #071a46;
+      font-weight: 600;
+    }
+
+    .content p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+      color: #444;
+    }
+
+    .credentials {
+      margin-top: 24px;
+      padding: 20px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+
+    .credentials h3 {
+      font-size: 15px;
+      margin-bottom: 16px;
+      color: #071a46;
+    }
+
+    .credential-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .credential-row:last-child {
+      border-bottom: none;
+    }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 7px;
+    }
+
+    .value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #071a46;
+    }
+
+    .password {
+      display: inline-block;
+      background: #071a46;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 12px !important;
+      line-height: 1.6 !important;
+      color: #777 !important;
+    }
+
+    .security {
+      margin-top: 22px;
+      padding: 15px;
+      background: #fff8e6;
+      border-left: 4px solid #e5a000;
+    }
+
+    .security h4 {
+      font-size: 13px;
+      color: #8a6200;
+      margin-bottom: 5px;
+    }
+
+    .security p {
+      font-size: 12px;
+      color: #6b5a2a;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      background: #f7f7f7;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .status img {
+      width: 50%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .status-content {
+      padding: 18px;
+    }
+
+    .status-content h4 {
+      font-size: 11px;
+      color: #777;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .status-content p {
+      color: #00a651;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 20px;
+      background: #fafafa;
+    }
+
+    .footer p {
+      font-size: 11px;
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .content {
+        padding: 22px 18px;
+      }
+
+      .status {
+        flex-direction: column;
+      }
+
+      .status img {
+        width: 100%;
+      }
+
+      .status-content {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="email-container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+      <h4>Novexa IT Solutions</h4>
+
+      <h1>Client Portal Access</h1>
+
+      <p>Technology. Reliability. Partnership.</p>
+
+    </div>
+
+
+    <!-- Content -->
+
+    <div class="content">
+
+      <div class="greeting">
+        Welcome to Novexa IT Solutions
+      </div>
+
+      <p>
+        Your client portal account has been successfully created.
+      </p>
+
+      <p>
+        Please use the credentials below to access the Novexa
+        client portal.
+      </p>
+
+
+      <!-- Credentials -->
+
+      <div class="credentials">
+
+        <h3>
+          Your Login Credentials
+        </h3>
+
+        <div class="credential-row">
+
+          <span class="label">
+            Client ID
+          </span>
+
+          <span class="value">
+            {{.ClientID}}
+          </span>
+
+        </div>
+
+
+        <div class="credential-row">
+
+          <span class="label">
+            Temporary Password
+          </span>
+
+          <span class="password">
+            {{.TemporaryPassword}}
+          </span>
+
+        </div>
+
+        <p class="note">
+          Please keep these credentials confidential and do not
+          share them with unauthorized individuals.
+        </p>
+
+      </div>
+
+
+      <!-- Security Notice -->
+
+      <div class="security">
+
+        <h4>
+          Security Recommendation
+        </h4>
+
+        <p>
+          This is a temporary password. Please change your password
+          after your first login and keep your credentials secure.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Status -->
+
+    <div class="status">
+
+      <img
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"
+        alt="Technology infrastructure"
+      />
+
+      <div class="status-content">
+
+        <h4>
+          Platform Status
+        </h4>
+
+        <p>
+          Client Portal Operational
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+      <p>
+        © 2026 Novexa IT Solutions. All rights reserved.
+      </p>
+
+      <p>
+        Precision. Reliability. Innovation.
+      </p>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
+```
